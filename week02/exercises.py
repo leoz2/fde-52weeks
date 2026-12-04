@@ -26,8 +26,10 @@
 # 返回 n 是偶数还是奇数
 # 例：is_even(4) → "偶数"    is_even(7) → "奇数"
 def is_even(n):
-    return None
-
+    if n%2==0:
+        return"偶数"
+    else:
+        return"奇数"
 
 # ---- 02 -----------------------------------------------------
 # 成绩转等级
@@ -38,7 +40,16 @@ def is_even(n):
 #   其余   → "不及格"
 # 例：grade(95) → "A"    grade(59) → "不及格"
 def grade(score):
-    return None
+   if score>=90:
+       return"A"
+   elif score>=80:
+       return"B"
+   elif score>=70:
+       return"C"
+   elif score>=60:
+       return"D"
+   else:
+       return"不及格"
 
 
 # ---- 03 -----------------------------------------------------
@@ -46,14 +57,21 @@ def grade(score):
 # 规则：能被 4 整除 且 不能被 100 整除，或者能被 400 整除
 # 例：is_leap(2024) → True    is_leap(1900) → False
 def is_leap(year):
-    return None
-
+    if year%4==0 and year%100!=0 or year%400==0:
+        return True
+    else:
+        return False
 
 # ---- 04 -----------------------------------------------------
 # 返回三个数里最大的那个（不许用 max()，自己写 if）
 # 例：max_of_three(3, 9, 5) → 9
 def max_of_three(a, b, c):
-    return None
+    if a>=b and a>=c:
+        return a
+    elif b>=a and b>=c:
+        return b
+    else:
+        return c
 
 
 # ---- 05 -----------------------------------------------------
@@ -61,7 +79,10 @@ def max_of_three(a, b, c):
 # 规则：任意两边之和大于第三边
 # 例：can_form_triangle(3, 4, 5) → True    can_form_triangle(1, 2, 10) → False
 def can_form_triangle(a, b, c):
-    return None
+    if a+b>c and a+c>b and b+c>a:
+        return True
+    else:
+        return False
 
 
 # ---- 06 -----------------------------------------------------
@@ -72,14 +93,24 @@ def can_form_triangle(a, b, c):
 #   20000 以上     → 0.25
 # 例：tax_rate(4000) → 0.0    tax_rate(15000) → 0.2
 def tax_rate(income):
-    return None
+    if income<=5000:
+        return 0.0
+    elif income<=10000:
+        return 0.1
+    elif income<=20000:
+        return 0.2
+    else:
+        return 0.25
 
 
 # ---- 07 -----------------------------------------------------
 # 用循环算 1 + 2 + 3 + ... + n（不许用公式 n*(n+1)//2）
 # 例：sum_to(5) → 15    sum_to(100) → 5050
 def sum_to(n):
-    return None
+    total=0
+    for i in range(1,n+1):
+        total+=i
+    return total
 
 
 # ============================================================
