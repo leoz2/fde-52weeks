@@ -122,7 +122,10 @@ def sum_to(n):
 # 规定 0 的阶乘是 1
 # 例：factorial(5) → 120    factorial(0) → 1
 def factorial(n):
-    return None
+    total=1
+    for i in range(1,n+1):
+        total*=i
+    return total
 
 
 # ---- 09 -----------------------------------------------------
@@ -130,14 +133,22 @@ def factorial(n):
 # 例：digit_sum(123) → 6    digit_sum(9999) → 36
 # 提示：可以用 % 10 取最后一位，用 // 10 去掉最后一位
 def digit_sum(n):
-    return None
+    total=0
+    while n>0:
+        total+=n%10
+        n//=10
+    return total
 
 
 # ---- 10 -----------------------------------------------------
 # 把一个正整数倒过来
 # 例：reverse_int(123) → 321    reverse_int(1200) → 21
 def reverse_int(n):
-    return None
+    rev=0
+    while n>0:
+        rev=rev*10+n%10
+        n//=10
+    return rev
 
 
 # ---- 11 -----------------------------------------------------
@@ -145,15 +156,23 @@ def reverse_int(n):
 # 1 不是质数
 # 例：is_prime(7) → True    is_prime(9) → False
 def is_prime(n):
-    return None
-
+    if n<=1:
+        return False
+    for i in range(2,int(n**0.5)+1):
+        if n%i==0:
+            return False
+    return True
 
 # ---- 12 -----------------------------------------------------
 # 数一个字符串里，某个字符出现了几次
 # 不许用 s.count()
 # 例：count_char("banana", "a") → 3    count_char("hello", "z") → 0
 def count_char(s, ch):
-    return None
+    total=0
+    for i in s:
+        if i==ch:
+            total+=1
+    return total
 
 
 # ---- 13 -----------------------------------------------------
@@ -162,14 +181,21 @@ def count_char(s, ch):
 # 第 1 项是 1，第 2 项是 1，第 3 项是 2
 # 例：fibonacci(1) → 1    fibonacci(7) → 13
 def fibonacci(n):
-    return None
+    fib=[1,1]
+    for i in range(2,n):
+        fib.append(fib[i-1]+fib[i-2])
+    return fib[n-1]
 
 
 # ---- 14 -----------------------------------------------------
 # 求 1 到 n 之间，所有能被 k 整除的数之和
 # 例：sum_of_multiples(10, 3) → 18   （3+6+9）
 def sum_of_multiples(n, k):
-    return None
+    total=0
+    for i in range(1,n+1):
+        if i%k==0:
+            total+=i
+    return total
 
 
 # ============================================================
